@@ -117,3 +117,12 @@ Branch protection depends on the repository settings.
 No production deployment is included.
 ## GitHub Actions Validation
 https://github.com/Bhavesh-Ghodmare/SWYNEX-Set-up-repository-workflow/actions/runs/52536675783
+## Simulated Release
+
+Version: v1.0.0
+
+The release workflow validates the practice data and creates a
+downloadable release artifact.
+
+Release run
+https://github.com/Bhavesh-Ghodmare/SWYNEX-Set-up-repository-workflow/actions/runs/52563758692/job/162637509279
