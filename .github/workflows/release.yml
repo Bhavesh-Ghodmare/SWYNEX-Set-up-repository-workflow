@@ -1,0 +1,46 @@
+name: Simulated release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    environment: simulated-release
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check release commit belongs to main
+        run: |
+          git fetch origin main
+          git merge-base --is-ancestor HEAD origin/main || {
+            echo "Release commit must belong to main"
+            exit 1
+          }
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Validate practice data
+        run: python scripts/validate.py --input data/practice-data.csv
+
+      - name: Package simulated release
+        run: |
+          tar -czf simulated-release.tar.gz README.md data scripts docs validation
+
+      - name: Upload release artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: simulated-release
+          path: simulated-release.tar.gz
