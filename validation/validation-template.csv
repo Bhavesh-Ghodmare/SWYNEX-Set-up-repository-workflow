@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,24 records pass,Actual PASS output,PASS,evidence/T01-normal.png
+T02,Missing or empty input,Validation fails for zero rows,Actual FAIL output,PASS,evidence/T02-empty.png
+T03,Constraint violation,Duplicate ID and negative duration rejected,Actual FAIL output,PASS,evidence/T03-invalid.png
